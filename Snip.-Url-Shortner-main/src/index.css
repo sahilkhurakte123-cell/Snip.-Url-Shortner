@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #080810;
+    color: #eeeef5;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: rgba(99, 102, 241, 0.3);
+    color: #eeeef5;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.3);
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(20, 20, 32, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+  }
+
+  .input-base {
+    @apply w-full bg-bg-secondary border border-border rounded-xl px-4 py-3 text-text-primary placeholder-text-muted
+           font-body text-sm outline-none transition-all duration-200
+           focus:border-accent focus:ring-2 focus:ring-accent/10;
+  }
+
+  .btn-primary {
+    @apply bg-accent hover:bg-accent-light text-white font-sans font-semibold
+           px-6 py-3 rounded-xl transition-all duration-200
+           hover:shadow-lg hover:shadow-accent/20 active:scale-95
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent border border-border hover:border-border-hover
+           text-text-secondary hover:text-text-primary
+           px-4 py-2 rounded-lg text-sm font-body transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply bg-transparent border border-border hover:border-red-500/40
+           text-text-secondary hover:text-red-400
+           px-3 py-1.5 rounded-lg text-xs font-body transition-all duration-200;
+  }
+
+  .link-card {
+    @apply glass-card rounded-2xl p-4 transition-all duration-200
+           hover:border-border-hover hover:bg-bg-hover;
+  }
+
+  .tag {
+    @apply text-xs font-mono px-2 py-1 rounded-md
+           bg-accent/10 text-accent-light border border-accent/20;
+  }
+}
+
+@layer utilities {
+  .glow-accent {
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.15);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(99,102,241,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,102,241,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+}
